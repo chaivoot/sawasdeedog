@@ -3,6 +3,7 @@ import { categories, type Category } from '@/data/categories'
 import { itemCategories } from '@/data/item-categories'
 import { todayInBangkok } from '@/lib/format'
 import { SITE_NAME, SOCIAL_PROFILES } from '@/lib/site'
+import { FooterCredit } from './FooterCredit'
 import { LogoMark } from './Logo'
 
 function categoryHref(c: Category) {
@@ -77,10 +78,7 @@ export function SiteFooter() {
           โดยราคาที่คุณจ่ายไม่เปลี่ยน
         </p>
         <p>
-          © {todayInBangkok().slice(0, 4)} {SITE_NAME} · Website by{' '}
-          <a href="https://dogsanook.com" className="site-footer__credit">
-            หมาสนุก
-          </a>
+          © {todayInBangkok().slice(0, 4)} {SITE_NAME} · Website by <FooterCredit />
         </p>
       </div>
     </footer>
