@@ -78,7 +78,7 @@ export function SiteFooter() {
           โดยราคาที่คุณจ่ายไม่เปลี่ยน
         </p>
         <p>
-          © {todayInBangkok().slice(0, 4)} {SITE_NAME} · Website by <FooterCredit />
+          © {todayInBangkok().slice(0, 4)} {SITE_NAME} · <FooterCredit />
         </p>
       </div>
     </footer>
