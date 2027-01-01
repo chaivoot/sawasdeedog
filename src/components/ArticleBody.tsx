@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { areaName, areaPath, findArea } from '@/data/areas'
 import { getCategory } from '@/data/categories'
 import type { Place } from '@/data/places'
-import { parseBody, type Block, type Inline } from '@/lib/article-body'
+import { parseBody, parseInline, type Block, type Inline } from '@/lib/article-body'
 import { getPlace, randomPlaces } from '@/lib/places'
 import { isSponsoredUrl, shopeeAffiliateLink } from '@/lib/shop-links'
 import { ListingCard } from './ListingCard'
@@ -84,9 +84,17 @@ export async function ArticleBody({ body }: { body: string }) {
       {blocks.map((b, i) => {
         switch (b.kind) {
           case 'h2':
-            return <h2 key={i}>{b.text}</h2>
+            return (
+              <h2 key={i}>
+                <Text parts={parseInline(b.text)} />
+              </h2>
+            )
           case 'h3':
-            return <h3 key={i}>{b.text}</h3>
+            return (
+              <h3 key={i}>
+                <Text parts={parseInline(b.text)} />
+              </h3>
+            )
           case 'p':
             return (
               <p key={i}>

@@ -8,6 +8,7 @@
 export type Inline = { text: string; bold?: boolean; href?: string }
 
 export type Block =
+  // Headings keep their raw text; links and bold in it are parsed when rendered.
   | { kind: 'h2' | 'h3'; text: string }
   | { kind: 'p'; parts: Inline[] }
   | { kind: 'list'; items: Inline[][]; ordered?: boolean }
