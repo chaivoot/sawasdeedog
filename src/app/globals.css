@@ -3676,6 +3676,11 @@ a.guarantee:hover {
   color: var(--color-primary);
   text-decoration: underline;
 }
+/* A link in a heading reads as the heading itself: no link colour, no underline. */
+.article-body :is(h2, h3) a:not(.listing-card) {
+  color: inherit;
+  text-decoration: none;
+}
 .article-body__image {
   margin: 0;
   display: flex;
