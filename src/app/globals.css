@@ -4072,3 +4072,24 @@ a.chip {
   font-size: 16px;
   line-height: 1.75;
 }
+/* In an article the card stays a row (thumbnail + text) on desktop too: full-width, the
+   desktop cover photo crops logos and square photos badly. */
+@media (min-width: 900px) {
+  .article-body__place .listing-card,
+  .article-body__places .listing-card {
+    flex-direction: row;
+    gap: 16px;
+    padding: 14px;
+    border-radius: var(--radius-card);
+  }
+  .article-body__place .listing-card .photo,
+  .article-body__places .listing-card .photo {
+    width: 128px;
+    height: 128px;
+    border-radius: 12px;
+  }
+  .article-body__place .listing-card__body,
+  .article-body__places .listing-card__body {
+    padding: 0;
+  }
+}
